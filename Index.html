@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandmaa Cakes - Mahalaxmi Nagar, Indore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: #8b4513;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(139,69,19,0.7), rgba(255,107,53,0.4)), 
+                        url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.6);
+        }
+
+        .whatsapp-btn {
+            background: #25D366 !important;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #8b4513;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1rem auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .about {
+            background: rgba(255,255,255,0.9);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .location-box {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255,193,7,0.3);
+        }
+
+        .services {
+            background: rgba(255,248,225,0.9);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact {
+            text-align: center;
+            background: #8b4513;
+            color: white;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .instagram-link {
+            display: inline-block;
+            margin-top: 1rem;
+            background: #e4405f;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .order-note {
+            background: #ffeb3b;
+            color: #8b4513;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-left: 6px solid #ff6b35;
+        }
+
+        footer {
+            background: #6b3a0f;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">🍰 Grandmaa Cakes</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h1>Grandmaa Cakes</h1>
+            <p>Handcrafted cakes with love from Mahalaxmi Nagar, Indore 🏠</p>
+            <div>
+                <a href="#contact" class="cta-button">Order Now</a>
+                <a href="https://wa.me/917987364262?text=Hi%20Grandmaa%20Cakes!%20I%20want%20to%20order%20a%20cake%20from%20your%20website!" class="cta-button whatsapp-btn" target="_blank">💬 WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container">
+        <h2 class="section-title">🍰 Beautiful Cakes Gallery</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1562440499-64dccc4c6765?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1582872824025-980a448d6039?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1603535766657-37f489a869f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://www.instagram.com/grandmaa_cakes" target="_blank" class="cta-button instagram-link">
+                👉 Follow @grandmaa_cakes for More Photos!
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Grandmaa Cakes</h2>
+            <div class="about-content">
+                <p>Every cake tells a story. We blend family recipes with modern creativity to create desserts that are as beautiful as they are delicious! ❤️</p>
+                <br>
+                <div class="location-box">
+                    <h3>📍 Pickup Location</h3>
+                    <p><strong>Mahalaxmi Nagar</strong><br>Indore 452010<br>Madhya Pradesh</p>
+                    <p>🏠 Serving Indore with love!</p>
+                </div>
+                <div class="order-note">
+                    ⏰ <strong>TELL US 1-2 DAYS PRIOR</strong><br>
+                    Same-day orders subject to availability 📅
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Specialties</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎂</div>
+                    <h3>Birthday Cakes</h3>
+                    <p>Custom designs for all ages | 1kg to 5kg+</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💍</div>
+                    <h3>Anniversary Cakes</h3>
+                    <p>Romantic & elegant designs</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧁</div>
+                    <h3>Cupcakes</h3>
+                    <p>Perfect for parties & events</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Order Your Cake Today! 🎉</h2>
+            <div class="order-note" style="background: rgba(255,235,59,0.2); color: white; border-left-color: #ffd700; margin: 2rem 0;">
+                📋 <strong>TELL US 1-2 DAYS BEFORE</strong> you need your cake!
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>💬 WhatsApp (Fastest)</h3>
+                    <p>7987364262</p>
+                    <a href="https://wa.me/917987364262?text=Hi%20Grandmaa%20Cakes!%20I%20need%20a%20cake%20for%20[date]%20-%20Mahalaxmi%20Nagar%20Indore" target="_blank" class="cta-button whatsapp-btn" style="background: #25D366; display: block; margin-top: 1rem;">📲 Message Now</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 Instagram</h3>
+                    <p>@grandmaa_cakes</p>
+                    <a href="https://www.instagram.com/grandmaa_cakes" target="_blank" class="instagram-link">Send DM</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📍 Delivery/Pickup</h3>
+                    <p><strong>Mahalaxmi Nagar</strong><br>Indore 452010</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>🍰 <strong>Grandmaa Cakes</strong> | Mahalaxmi Nagar, Indore 452010<br>
+            📱 <strong>WhatsApp:</strong> 7987364262 | 📍 Indore Delivery Available<br>
+            👇 <a href="https://www.instagram.com/grandmaa_cakes" target="_blank" style="color: #ffd700;">Follow @grandmaa_cakes</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(139, 69, 19, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = '#8b4513';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
